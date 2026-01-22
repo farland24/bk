@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tes Kepribadian SMK - Temukan Potensi Dirimu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .progress-glow {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        .question-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .question-card:hover {
+            border-left-color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .option-hover:hover {
+            background: linear-gradient(135deg, #f8faff 0%, #e8f2ff 100%);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-white rounded-full mb-6 card-shadow">
+                <svg class="w-10 h-10 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </div>
+            <h1 class="text-5xl font-bold text-white mb-4 tracking-tight">Tes Kepribadian SMK</h1>
+            <p class="text-xl text-purple-100 mb-2">Temukan Potensi & Karakter Dirimu</p>
+            <p class="text-purple-200 text-sm">Khusus untuk siswa SMK yang ingin mengenal diri lebih dalam</p>
+        </div>
+
+        <!-- Page 1: Data Pribadi -->
+        <div id="page1" class="glass-effect rounded-2xl card-shadow p-8">
+            <form id="personalDataForm" class="space-y-6">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-blue-500 rounded-xl flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-3xl font-bold text-gray-800">Data Pribadi</h2>
+                            <p class="text-gray-600">Lengkapi identitas diri untuk memulai tes</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Nama -->
+                        <div class="group">
+                            <label for="nama" class="block text-sm font-semibold text-gray-700 mb-3">
+                                📝 Nama Lengkap <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="nama" name="nama" required
+                                   class="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-purple-200 focus:border-purple-500 uppercase transition-all duration-300 bg-white/80"
+                                   placeholder="MASUKKAN NAMA LENGKAP"
+                                   style="text-transform: uppercase;">
+                        </div>
+
+                        <!-- Umur -->
+                        <div class="group">
+                            <label for="umur" class="block text-sm font-semibold text-gray-700 mb-3">
+                                🎂 Umur <span class="text-red-500">*</span>
+                            </label>
+                            <input type="number" id="umur" name="umur" required min="15" max="60"
+                                   class="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all duration-300 bg-white/80"
+                                   placeholder="Contoh: 17">
+                        </div>
+
+                        <!-- Jenis Kelamin -->
+                        <div class="group">
+                            <label for="jenisKelamin" class="block text-sm font-semibold text-gray-700 mb-3">
+                                👤 Jenis Kelamin <span class="text-red-500">*</span>
+                            </label>
+                            <select id="jenisKelamin" name="jenisKelamin" required
+                                    class="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all duration-300 bg-white/80">
+                                <option value="">Pilih Jenis Kelamin</option>
+                                <option value="Laki-laki">Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+
+                        <!-- Jenjang Pendidikan -->
+                        <div class="group">
+                            <label for="pendidikan" class="block text-sm font-semibold text-gray-700 mb-3">
+                                🎓 Kelas Anda <span class="text-red-500">*</span>
+                            </label>
+                            <select id="pendidikan" name="pendidikan" required
+                                    class="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all duration-300 bg-white/80">
+                                <option value="">Pilih Kelas Anda</option>
+                                <option value="X TJKT">X TJKT </option>
+                                <option value="XI TJKT">XI TJKT</option>
+                                <option value="XII TJKT">XII TJKT</option>
+                                <option value="X DKV">X DKV</option>
+                                 <option value="XI DKV">XI DKV </option>
+                                <option value="XII DKV">XII DKV</option>
+                                <option value="X MPLB">X MPLB</option>
+                                <option value="XI MPLB">XI MPLB</option>
+                                 <option value="XII MPLB">XII MPLB </option>
+                                <option value="X PS">X PS</option>
+                                <option value="XI PS">XI PS</option>
+                                <option value="XII PS">XII PS</option>
+                                <option value="X PS">X PM</option>
+                                <option value="XI PS">XI PM</option>
+                                <option value="XII PS">XII PM</option>
+                                 <option value="UMUM">UMUM</option>
+
+                            </select>
+                        </div>
+
+                        <!-- Tanggal Tes -->
+                        <div class="md:col-span-2 group">
+                            <label for="tanggalTes" class="block text-sm font-semibold text-gray-700 mb-3">
+                                📅 Tanggal Tes
+                            </label>
+                            <input type="date" id="tanggalTes" name="tanggalTes" readonly
+                                   class="w-full px-5 py-4 border-2 border-gray-200 rounded-xl bg-gray-50 cursor-not-allowed">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Next Button -->
+                <div class="pt-8 border-t border-gray-200">
+                    <button type="submit" 
+                            class="w-full btn-primary text-white font-bold py-5 px-8 rounded-2xl text-lg shadow-lg">
+                        🚀 Mulai Tes Kepribadian
+                    </button>
+                    <p class="text-center text-sm text-gray-500 mt-4">
+                        Tes ini akan memakan waktu sekitar 10-15 menit
+                    </p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Page 2: Soal Tes (Hidden initially) -->
+        <div id="page2" class="hidden glass-effect rounded-2xl card-shadow p-8">
+            <!-- Progress Bar -->
+            <div class="mb-8">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg flex items-center justify-center mr-3">
+                            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <span class="text-lg font-bold text-gray-800">Progress Tes</span>
+                    </div>
+                    <span class="text-lg font-bold text-purple-600" id="progressText">0/70</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-blue-500 h-4 rounded-full transition-all duration-500 progress-glow" id="progressBar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Data Summary -->
+            <div class="bg-gradient-to-r from-purple-50 to-blue-50 p-6 rounded-2xl mb-8 border-2 border-purple-100">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-purple-800 mb-3">👨‍🎓 Data Peserta</h3>
+                        <div id="dataSummary" class="text-sm text-purple-700">
+                            <!-- Data will be displayed here -->
+                        </div>
+                    </div>
+                    <button type="button" onclick="goToPage1()" 
+                            class="bg-white hover:bg-purple-50 text-purple-600 font-semibold py-2 px-4 rounded-xl border-2 border-purple-200 transition-all duration-300">
+                        ✏️ Edit Data
+                    </button>
+                </div>
+            </div>
+
+            <form id="personalityTest" class="space-y-8">
+                <div>
+                    <div class="flex items-center mb-8">
+                        <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-teal-500 rounded-xl flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                                <path fill-rule="evenodd" d="M4 5a2 2 0 012-2v1a1 1 0 001 1h6a1 1 0 001-1V3a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-3xl font-bold text-gray-800">Soal Tes Kepribadian</h2>
+                            <p class="text-gray-600">Pilih jawaban yang paling menggambarkan dirimu</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6" id="questions">
+                        <!-- Questions will be generated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-8 border-t border-gray-200">
+                    <button type="submit" 
+                            class="w-full bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 text-white font-bold py-5 px-8 rounded-2xl text-lg shadow-lg transition-all duration-300 transform hover:scale-105">
+                        📤 Kirim Data
+                    </button>
+                    <p class="text-center text-sm text-gray-500 mt-4">
+                        Pastikan semua soal sudah dijawab sebelum melihat hasil
+                    </p>
+                </div>
+            </form>
+        </div>
+
+
+    </div>
+
+    <script>
+        // Questions data
+        const questions = [
+            {
+                no: 1,
+                question: "Pada sebuah pesta, apakah Anda:",
+                optionA: "bergaul dengan banyak orang termasuk orang-orang yang baru Anda kenal, atau",
+                optionB: "bergaul dengan beberapa orang yang telah Anda kenal saja."
+            },
+            {
+                no: 2,
+                question: "Apakah Anda lebih:",
+                optionA: "realistik, ATAU",
+                optionB: "spekulatif"
+            },
+            {
+                no: 3,
+                question: "Adalah hal yang buruk:",
+                optionA: "tenggelam dalam mengandai-andai, ATAU",
+                optionB: "terlanjur basah kerepotan di tengah jalan"
+            },
+            {
+                no: 4,
+                question: "Biasanya Anda lebih terkesan dengan",
+                optionA: "prinsip, ATAU",
+                optionB: "perasaan"
+            },
+            {
+                no: 5,
+                question: "Apakah Anda cenderung lebih terjelaskan melalui:",
+                optionA: "argumen logis, ATAU",
+                optionB: "argumen emotif (feeling)"
+            },
+            {
+                no: 6,
+                question: "Apakah Anda lebih menyukai bekerja:",
+                optionA: "menggunakan batas waktu, ATAU",
+                optionB: "kapan-kapan saja"
+            },
+            {
+                no: 7,
+                question: "Apakah Anda cenderung untuk memilih:",
+                optionA: "secara berhati-hati, ATAU",
+                optionB: "secara spontan"
+            },
+            {
+                no: 8,
+                question: "Di pesta-pesta, Anda:",
+                optionA: "tinggal sampai pesta berakhir dengan semakin segar, ATAU",
+                optionB: "meninggalkan pesta lebih cepat dengan kondisi capai/lelah"
+            },
+            {
+                no: 9,
+                question: "Apakah Anda merupakan seseorang yang lebih:",
+                optionA: "banyak menggunakan akal sehat",
+                optionB: "imajinatif"
+            },
+            {
+                no: 10,
+                question: "Apakah Anda lebih tertarik pada:",
+                optionA: "apa yang aktual, ATAU",
+                optionB: "apa yang mungkin"
+            },
+            {
+                no: 11,
+                question: "Dalam memutuskan/memberi penilaian pada orang lain Anda lebih dipengaruhi oleh:",
+                optionA: "hukum daripada situasi/keadaannya, ATAU",
+                optionB: "situasi/keadaannya daripada hukum"
+            },
+            {
+                no: 12,
+                question: "Ketika pertama kali mendekati orang lain, apakah Anda lebih:",
+                optionA: "tidak melibatkan perasaan dan menjaga jarak, ATAU",
+                optionB: "melibatkan diri secara pribadi dan mencoba membuat orang tersebut tertarik"
+            },
+            {
+                no: 13,
+                question: "Apakah Anda biasanya lebih:",
+                optionA: "tepat waktu, ATAU",
+                optionB: "santai"
+            },
+            {
+                no: 14,
+                question: "Apakah mengganggu Anda, mempunyai banyak hal yang:",
+                optionA: "tidak lengkap/tidak terselesaikan, ATAU",
+                optionB: "sudah lengkap/terselesaikan"
+            },
+            {
+                no: 15,
+                question: "Dalam kelompok sosial Anda, Anda:",
+                optionA: "mengetahui kejadian-kejadian yang dialami oleh orang lain, ATAU",
+                optionB: "biasanya ketinggalan berita"
+            },
+            {
+                no: 16,
+                question: "Dalam mengerjakan sesuatu yang biasa, Anda lebih suka:",
+                optionA: "mengerjakannya dengan cara lazimnya orang, ATAU",
+                optionB: "mengerjakannya dengan cara Anda sendiri"
+            },
+            {
+                no: 17,
+                question: "Apakah Anda memilih penulis yang:",
+                optionA: "menuliskan kata-kata dengan arti yang sebenarnya, ATAU",
+                optionB: "menggunakan kiasan-kiasan"
+            },
+            {
+                no: 18,
+                question: "Bagi Anda, apa yang lebih penting:",
+                optionA: "konsisten dan teguh dengan pemikiran/ide Anda, ATAU",
+                optionB: "menjaga keharmonisan hubungan sosial"
+            },
+            {
+                no: 19,
+                question: "Anda merasa nyaman, membuat:",
+                optionA: "keputusan logis, ATAU",
+                optionB: "keputusan berdasar nilai-nilai"
+            },
+            {
+                no: 20,
+                question: "Apakah biasanya Anda:",
+                optionA: "menyukai segala hal terselesaikan, ATAU",
+                optionB: "membiarkan berbagai pilihan dengan berbagai kemungkinan"
+            },
+            {
+                no: 21,
+                question: "Menurut Anda, Anda orang yang:",
+                optionA: "tegas, saklek, keras pendirian/kemauan, ATAU",
+                optionB: "nyantai, bisa menyesuaikan pendirian/kemauan (easy-going)"
+            },
+            {
+                no: 22,
+                question: "Dalam menelpon, apakah Anda:",
+                optionA: "langsung berbicara, ATAU",
+                optionB: "menyusun dulu kata-kata yang diucapkan"
+            },
+            {
+                no: 23,
+                question: "Untuk Anda, fakta adalah:",
+                optionA: "menggambarkan apa yang terjadi, ATAU",
+                optionB: "biasanya perlu diinterpretasi"
+            },
+            {
+                no: 24,
+                question: "Apakah Anda memilih bekerja dengan:",
+                optionA: "informasi praktis, ATAU",
+                optionB: "ide-ide abstrak"
+            },
+            {
+                no: 25,
+                question: "Apakah Anda cenderung lebih:",
+                optionA: "berpikiran jernih, ATAU",
+                optionB: "berperasaan hangat"
+            },
+            {
+                no: 26,
+                question: "Apakah Anda lebih suka menjadi seorang yang:",
+                optionA: "adil daripada pemaaf, ATAU",
+                optionB: "pemaaf daripada adil"
+            },
+            {
+                no: 27,
+                question: "Bagi Anda, mengalami sesuatu:",
+                optionA: "harus direncanakan dan berdasarkan pilihan, ATAU",
+                optionB: "biarlah berjalan dengan sendirinya"
+            },
+            {
+                no: 28,
+                question: "Apakah Anda lebih nyaman dengan:",
+                optionA: "langsung beli/dipesankan, ATAU",
+                optionB: "mempunyai pilihan-pilihan"
+            },
+            {
+                no: 29,
+                question: "Dalam suatu pertemuan apakah Anda:",
+                optionA: "memulai pembicaraan-pembicaraan, ATAU",
+                optionB: "menunggu untuk ditanya"
+            },
+            {
+                no: 30,
+                question: "Akal sehat gaya tradisional:",
+                optionA: "biasanya bisa dipercaya, ATAU",
+                optionB: "sering menimbulkan salah tafsir"
+            },
+            {
+                no: 31,
+                question: "Anak-anak tidak:",
+                optionA: "cukup sering melakukan kegiatan bermanfaat, ATAU",
+                optionB: "cukup berfantasi"
+            },
+            {
+                no: 32,
+                question: "Apakah biasanya Anda lebih:",
+                optionA: "mempertahankan prinsip, ATAU",
+                optionB: "bersikap simpatik"
+            },
+            {
+                no: 33,
+                question: "Apakah Anda biasanya lebih bersikap:",
+                optionA: "tegas daripada lemah lembut, ATAU",
+                optionB: "lemah-lembut daripada tegas"
+            },
+            {
+                no: 34,
+                question: "Apakah Anda cenderung lebih menjaga hal-hal agar:",
+                optionA: "terorganisasi dengan baik, ATAU",
+                optionB: "terbuka untuk kemungkinan-kemungkinan"
+            },
+            {
+                no: 35,
+                question: "Apakah Anda lebih menghargai:",
+                optionA: "sesuatu yang pasti, ATAU",
+                optionB: "sesuatu yang berubah-ubah"
+            },
+            {
+                no: 36,
+                question: "Apakah interaksi baru dengan orang lain:",
+                optionA: "menggugah semangat Anda, ATAU",
+                optionB: "menguras tenaga Anda"
+            },
+            {
+                no: 37,
+                question: "Anda menggambarkan diri Anda lebih sering sebagai:",
+                optionA: "orang yang praktis, ATAU",
+                optionB: "orang yang teoritis"
+            },
+            {
+                no: 38,
+                question: "Anda lebih melihat orang lain:",
+                optionA: "dari bagaimana kemanfaatannya, ATAU",
+                optionB: "dari bagaimana kelihatannya"
+            },
+            {
+                no: 39,
+                question: "Mana yang lebih memuaskan Anda:",
+                optionA: "mendiskusikan suatu topik sampai tuntas, ATAU",
+                optionB: "mencapai kesepakatan tentang suatu permasalahan"
+            },
+            {
+                no: 40,
+                question: "Yang mana lebih banyak Anda gunakan:",
+                optionA: "pemikiran, ATAU",
+                optionB: "perasaan"
+            },
+            {
+                no: 41,
+                question: "Anda lebih nyaman dengan pekerjaan yang:",
+                optionA: "berdasarkan kontrak, ATAU",
+                optionB: "tidak terikat"
+            },
+            {
+                no: 42,
+                question: "Anda lebih menyukai bila segala hal:",
+                optionA: "rapi dan teratur, ATAU",
+                optionB: "tergantung situasi"
+            },
+            {
+                no: 43,
+                question: "Apakah Anda lebih memilih:",
+                optionA: "banyak teman dengan hubungan yang singkat, ATAU",
+                optionB: "beberapa teman dengan hubungan yang lama/langgeng"
+            },
+            {
+                no: 44,
+                question: "Apakah Anda lebih beranjak pada:",
+                optionA: "fakta-fakta, ATAU",
+                optionB: "kaidah-kaidah"
+            },
+            {
+                no: 45,
+                question: "Apakah Anda lebih tertarik pada:",
+                optionA: "produksi dan distribusi/hasil akhir, ATAU",
+                optionB: "perencana, penelitian"
+            },
+            {
+                no: 46,
+                question: "Mana yang lebih patut dipuji:",
+                optionA: "orang yang sangat logis, ATAU",
+                optionB: "orang yang sangat sentimentil (mengedepankan perasaan)"
+            },
+            {
+                no: 47,
+                question: "Apakah Anda menghargai diri Anda karena:",
+                optionA: "berpendirian teguh, ATAU",
+                optionB: "penuh pengabdian"
+            },
+            {
+                no: 48,
+                question: "Apakah Anda lebih suka dengan:",
+                optionA: "pernyataan-pernyataan final dan tidak bisa diganggu-gugat, ATAU",
+                optionB: "pernyataan-pernyataan tidak bersifat pasti (tentative)/masih awal"
+            },
+            {
+                no: 49,
+                question: "Apakah Anda lebih nyaman dengan:",
+                optionA: "sesudah pengambilan keputusan, ATAU",
+                optionB: "sebelum pengambilan keputusan"
+            },
+            {
+                no: 50,
+                question: "Apakah Anda:",
+                optionA: "berbicara dengan mudah dan panjang lebar dengan orang yang baru dikenal, ATAU",
+                optionB: "sulit bicara dengan orang yang baru dikenal"
+            },
+            {
+                no: 51,
+                question: "Apakah Anda sepertinya lebih mempercayai:",
+                optionA: "pengalaman-pengalaman, ATAU",
+                optionB: "firasat/dugaan/prasangka"
+            },
+            {
+                no: 52,
+                question: "Apakah Anda merasa:",
+                optionA: "lebih praktis daripada kreatif, ATAU",
+                optionB: "lebih kreatif daripada praktis"
+            },
+            {
+                no: 53,
+                question: "Apakah Anda memiliki ciri khas sebagai seorang dengan:",
+                optionA: "rasio jelas, ATAU",
+                optionB: "perasaan yang kuat"
+            },
+            {
+                no: 54,
+                question: "Apakah Anda cenderung lebih:",
+                optionA: "adil apa adanya/tanpa prasangka, ATAU",
+                optionB: "manruh perhatian (simpatis)"
+            },
+            {
+                no: 55,
+                question: "Anda sangat menyukai tindakan yang:",
+                optionA: "memastikan segala sesuatu ditata dahulu, ATAU",
+                optionB: "membiarkan hal-hal yang terjadi begitu saja"
+            },
+            {
+                no: 56,
+                question: "Apakah cara-cara Anda lebih pada:",
+                optionA: "mengatur segala sesuatu, ATAU",
+                optionB: "menunda-nunda penyelesaian"
+            },
+            {
+                no: 57,
+                question: "Bila telepon berbunyi, Anda akan:",
+                optionA: "segera menerima telepon tersebut, ATAU",
+                optionB: "berharap orang lain yang menerimanya"
+            },
+            {
+                no: 58,
+                question: "Apakah Anda lebih menghargai diri Anda dalam hal:",
+                optionA: "kemampuan memahami realita, ATAU",
+                optionB: "kemampuan imajinasi yang baik"
+            },
+            {
+                no: 59,
+                question: "Apakah Anda lebih tertarik pada:",
+                optionA: "azas, ATAU",
+                optionB: "penyesuaian"
+            },
+            {
+                no: 60,
+                question: "Dalam menilai, biasanya Anda lebih bersikap:",
+                optionA: "netral, ATAU",
+                optionB: "pemurah"
+            },
+            {
+                no: 61,
+                question: "Apakah Anda lebih menganggap diri Anda sebagai orang yang:",
+                optionA: "keras hati/teguh, ATAU",
+                optionB: "lunak hati/halus"
+            },
+            {
+                no: 62,
+                question: "Apakah Anda lebih cenderung mengalami:",
+                optionA: "kejadian-kejadian yang telah terjadwal, ATAU",
+                optionB: "kejadian-kejadian yang datang begitu saja"
+            },
+            {
+                no: 63,
+                question: "Apakah Anda lebih termasuk tipe orang yang menyukai:",
+                optionA: "hal-hal yang bersifat rutin, ATAU",
+                optionB: "hal-hal yang tidak biasa"
+            },
+            {
+                no: 64,
+                question: "Apakah Anda cenderung:",
+                optionA: "mudah didekati, ATAU",
+                optionB: "agak menjaga jarak"
+            },
+            {
+                no: 65,
+                question: "Bila Anda menulis, Anda lebih menyukai:",
+                optionA: "memakai kata-kata dengan arti yang sebenarnya, ATAU",
+                optionB: "menggunakan kata-kata kiasan"
+            },
+            {
+                no: 66,
+                question: "Apakah Anda merasa lebih senang dengan:",
+                optionA: "mengalami sendiri dan nyata, ATAU",
+                optionB: "membayangkan"
+            },
+            {
+                no: 67,
+                question: "Apakah biasanya Anda lebih:",
+                optionA: "berpikiran jernih, ATAU",
+                optionB: "menunjukkan perasaan yang kuat"
+            },
+            {
+                no: 68,
+                question: "Apakah Anda lebih:",
+                optionA: "adil daripada toleran, ATAU",
+                optionB: "toleran daripada adil"
+            },
+            {
+                no: 69,
+                question: "Apakah Anda lebih memilih:",
+                optionA: "kegiatan yang terencana, ATAU",
+                optionB: "kegiatan yang tidak terencana"
+            },
+            {
+                no: 70,
+                question: "Apakah Anda cenderung lebih:",
+                optionA: "hati-hati daripada spontan, ATAU",
+                optionB: "spontan daripada hati-hati"
+            }
+        ];
+
+        // Global variables to store personal data
+        let personalData = {};
+
+        // Set today's date and make it readonly
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('tanggalTes').value = today;
+            
+            // Force uppercase for name input
+            document.getElementById('nama').addEventListener('input', function(e) {
+                e.target.value = e.target.value.toUpperCase();
+            });
+            
+            generateQuestions();
+            setupEventListeners();
+        });
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Personal data form submission
+            document.getElementById('personalDataForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Collect personal data
+                const formData = new FormData(this);
+                personalData = {
+                    nama: formData.get('nama'),
+                    umur: formData.get('umur'),
+                    jenisKelamin: formData.get('jenisKelamin'),
+                    pendidikan: formData.get('pendidikan'),
+                    tanggalTes: formData.get('tanggalTes')
+                };
+                
+                // Show page 2 and hide page 1
+                goToPage2();
+            });
+
+            // Add progress tracking for questions
+            document.addEventListener('change', function(e) {
+                if (e.target.type === 'radio' && e.target.name.startsWith('q')) {
+                    updateProgress();
+                }
+            });
+        }
+
+        // Navigation functions
+        function goToPage1() {
+            document.getElementById('page1').classList.remove('hidden');
+            document.getElementById('page2').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToPage2() {
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+            
+            // Display personal data summary
+            displayDataSummary();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Display personal data summary
+        function displayDataSummary() {
+            const dataSummary = document.getElementById('dataSummary');
+            dataSummary.innerHTML = `
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    <div><strong>Nama:</strong> ${personalData.nama}</div>
+                    <div><strong>Umur:</strong> ${personalData.umur} tahun</div>
+                    <div><strong>Jenis Kelamin:</strong> ${personalData.jenisKelamin}</div>
+                    <div><strong>Pendidikan:</strong> ${personalData.pendidikan}</div>
+                </div>
+            `;
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const totalQuestions = 70;
+            let answeredQuestions = 0;
+            
+            for (let i = 1; i <= totalQuestions; i++) {
+                const radios = document.querySelectorAll(`input[name="q${i}"]`);
+                for (let radio of radios) {
+                    if (radio.checked) {
+                        answeredQuestions++;
+                        break;
+                    }
+                }
+            }
+            
+            const percentage = (answeredQuestions / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = `${answeredQuestions}/${totalQuestions}`;
+        }
+
+        // Generate questions dynamically
+        function generateQuestions() {
+            const questionsContainer = document.getElementById('questions');
+            
+            questions.forEach(q => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'bg-white/80 p-6 rounded-2xl border-2 border-gray-100 question-card card-shadow';
+                
+                questionDiv.innerHTML = `
+                    <div class="mb-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-center justify-center mr-3">
+                                <span class="text-white font-bold text-sm">${q.no}</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-800">
+                                ${q.question}
+                            </h3>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <label class="flex items-start space-x-4 cursor-pointer option-hover p-4 rounded-xl border-2 border-transparent hover:border-purple-200 transition-all duration-300">
+                            <input type="radio" name="q${q.no}" value="A" required 
+                                   class="mt-1 h-5 w-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                            <span class="text-gray-700 flex-1">
+                                <span class="font-bold text-purple-600 mr-2">A.</span> ${q.optionA}
+                            </span>
+                        </label>
+                        
+                        <label class="flex items-start space-x-4 cursor-pointer option-hover p-4 rounded-xl border-2 border-transparent hover:border-purple-200 transition-all duration-300">
+                            <input type="radio" name="q${q.no}" value="B" required 
+                                   class="mt-1 h-5 w-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                            <span class="text-gray-700 flex-1">
+                                <span class="font-bold text-purple-600 mr-2">B.</span> ${q.optionB}
+                            </span>
+                        </label>
+                    </div>
+                `;
+                
+                questionsContainer.appendChild(questionDiv);
+            });
+        }
+
+        // Handle form submission
+        document.getElementById('personalityTest').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check if all questions are answered
+            let allAnswered = true;
+            for (let i = 1; i <= 70; i++) {
+                const radios = document.querySelectorAll(`input[name="q${i}"]`);
+                let answered = false;
+                for (let radio of radios) {
+                    if (radio.checked) {
+                        answered = true;
+                        break;
+                    }
+                }
+                if (!answered) {
+                    allAnswered = false;
+                    break;
+                }
+            }
+            
+            if (!allAnswered) {
+                alert('⚠️ Mohon jawab semua pertanyaan sebelum mengirim data!');
+                return;
+            }
+            
+            // Collect all data
+            const formData = new FormData(this);
+            const answers = {};
+            for (let i = 1; i <= 70; i++) {
+                answers[`q${i}`] = formData.get(`q${i}`);
+            }
+            
+            // Prepare data to send
+            const dataToSend = {
+                timestamp: new Date().toISOString(),
+                nama: personalData.nama,
+                umur: personalData.umur,
+                jenisKelamin: personalData.jenisKelamin,
+                pendidikan: personalData.pendidikan,
+                tanggalTes: personalData.tanggalTes,
+                answers: answers
+            };
+            
+            // Send data to Google Apps Script
+            sendDataToSpreadsheet(dataToSend);
+        });
+
+        // Function to send data to Google Spreadsheet
+        async function sendDataToSpreadsheet(data) {
+            const submitButton = document.querySelector('#personalityTest button[type="submit"]');
+            const originalText = submitButton.innerHTML;
+            
+            try {
+                // Show loading state
+                submitButton.innerHTML = '⏳ Mengirim Data...';
+                submitButton.disabled = true;
+                
+                // Google Apps Script Web App URL
+                const scriptURL = 'https://script.google.com/macros/s/AKfycbwZCpvicKriwTOBZO8CogqJoqPhB4dihpLQ-DC_iGuGPEIPO9FQmn8ATYlfcJcoLgjtjQ/exec';
+                
+                const response = await fetch(scriptURL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                // Show success message
+                alert('✅ Data berhasil dikirim ke spreadsheet! Terima kasih telah mengikuti tes kepribadian.');
+                
+                // Reset the test
+                resetTest();
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Terjadi kesalahan saat mengirim data. Silakan coba lagi.');
+            } finally {
+                // Reset button state
+                submitButton.innerHTML = originalText;
+                submitButton.disabled = false;
+            }
+        }
+
+
+
+        function resetTest() {
+            // Reset both forms
+            document.getElementById('personalDataForm').reset();
+            document.getElementById('personalityTest').reset();
+            
+            // Hide page 2 and show page 1
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('page1').classList.remove('hidden');
+            
+            // Reset personal data
+            personalData = {};
+            
+            // Reset date
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('tanggalTes').value = today;
+            
+            // Reset progress bar
+            document.getElementById('progressBar').style.width = '0%';
+            document.getElementById('progressText').textContent = '0/70';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9850eeb862e33e3e',t:'MTc1ODg3MDUzMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

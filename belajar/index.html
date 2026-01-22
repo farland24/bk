@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tes Gaya Belajar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #fef7f0 0%, #f0f9ff 25%, #f5f3ff 50%, #fdf2f8 75%, #f0fdf4 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 12s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+        .result-card {
+            animation: slideUp 0.6s ease-out;
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-full gradient-bg">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">🧠 Tes Gaya Belajar</h1>
+            <p class="text-xl text-gray-600">Temukan gaya belajar yang paling cocok untuk Anda!</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="progressContainer" class="bg-gray-200 rounded-full h-3 mb-8 max-w-2xl mx-auto hidden">
+            <div id="progressBar" class="progress-bar bg-gradient-to-r from-purple-500 to-pink-500 h-3 rounded-full" style="width: 0%"></div>
+        </div>
+
+        <!-- Question Counter -->
+        <div id="questionCounterContainer" class="text-center mb-6 hidden">
+            <span id="questionCounter" class="text-gray-700 text-lg font-semibold">Pertanyaan 1 dari 12</span>
+        </div>
+
+        <!-- Personal Info Container -->
+        <div id="personalInfoContainer" class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-2xl p-8 card-hover">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2 text-center">📋 Informasi Peserta</h2>
+                <p class="text-gray-600 text-center mb-8">Silakan lengkapi data diri Anda sebelum memulai tes</p>
+                
+                <form id="personalInfoForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap *</label>
+                        <input type="text" id="participantName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent uppercase" placeholder="Masukkan nama lengkap" style="text-transform: uppercase;">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Kelas *</label>
+                        <select id="participantClass" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                           <option value="">Pilih Kelas Anda</option>
+                                    <option value="X">Kelas X</option>
+                                    <option value="XI">Kelas XI</option>
+                                    <option value="XII">Kelas XII</option>
+                                    <option value="Umum">-</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Jurusan *</label>
+                        <select id="participantMajor" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            <option value="">Pilih Jurusan</option>
+                            <option value="TJKT 1">TJKT 1 - Teknik Jaringan Komputer dan Telekomunikasi</option>
+                                    <option value="TJKT 2">TJKT 2 - Teknik Jaringan Komputer dan Telekomunikasi</option>
+                                    <option value="DKV 1">DKV 1 - Desain Komunikasi Visual</option>
+                                    <option value="DKV 2">DKV 2 - Desain Komunikasi Visual</option>
+                                    <option value="MPLB 1">MPLB 1 - Manajemen Perkantoran dan Layanan Bisnis</option>
+                                    <option value="MPLB 2">MPLB 2 - Manajemen Perkantoran dan Layanan Bisnis</option>
+                                    <option value="MPLB 3">MPLB 3 - Manajemen Perkantoran dan Layanan Bisnis</option>
+                                    <option value="PS 1">PS 1 - Pekerjaan Sosial</option>
+                                    <option value="PS 2">PS 2 - Pekerjaan Sosial</option>
+                                    <option value="PM 1">PM 1 - Pemasaran</option>
+                                    <option value="PM 2">PM 2 - Pemasaran</option>
+                                    <option value="Umum">Umum</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Usia *</label>
+                        <input type="number" id="participantAge" required min="10" max="100" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Masukkan usia">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tanggal Tes</label>
+                        <input type="date" id="testDate" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50" readonly>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-blue-800 mb-2">📝 Petunjuk Pengerjaan:</h3>
+                        <ul class="text-sm text-blue-700 space-y-1">
+                            <li>• Tes ini terdiri dari 12 pertanyaan</li>
+                            <li>• Pilih pernyataan yang paling menggambarkan diri Anda</li>
+                            <li>• Tidak ada jawaban benar atau salah</li>
+                            <li>• Jawablah dengan jujur sesuai kondisi Anda</li>
+                            <li>• Estimasi waktu pengerjaan: 5-10 menit</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-3 rounded-lg font-semibold hover:from-purple-600 hover:to-pink-600 transition-all text-lg">
+                            🚀 Mulai Tes Gaya Belajar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quizContainer" class="max-w-4xl mx-auto hidden">
+            <div class="bg-white rounded-2xl shadow-2xl p-8 card-hover">
+                <div id="questionCard">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Pilih pernyataan yang paling menggambarkan diri Anda:</h2>
+                    <div id="optionsContainer" class="space-y-4">
+                        <!-- Options will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div id="navigationButtons" class="flex justify-between max-w-4xl mx-auto mt-8 hidden">
+            <button id="prevBtn" class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                ← Sebelumnya
+            </button>
+            <button id="nextBtn" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-lg font-semibold hover:from-purple-600 hover:to-pink-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                Selanjutnya →
+            </button>
+        </div>
+
+        <!-- Results Container -->
+        <div id="resultsContainer" class="max-w-4xl mx-auto mt-8 hidden">
+            <div class="bg-white rounded-2xl shadow-2xl p-8 result-card">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">🎉 Hasil Tes Gaya Belajar Anda</h2>
+                
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="text-center p-6 bg-blue-50 rounded-xl">
+                        <div class="text-4xl mb-3">👁️</div>
+                        <h3 class="text-xl font-bold text-blue-600 mb-2">Visual</h3>
+                        <div class="text-3xl font-bold text-blue-800" id="visualScore">0</div>
+                        <div class="w-full bg-blue-200 rounded-full h-3 mt-3">
+                            <div id="visualBar" class="bg-blue-600 h-3 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center p-6 bg-green-50 rounded-xl">
+                        <div class="text-4xl mb-3">👂</div>
+                        <h3 class="text-xl font-bold text-green-600 mb-2">Auditori</h3>
+                        <div class="text-3xl font-bold text-green-800" id="auditoryScore">0</div>
+                        <div class="w-full bg-green-200 rounded-full h-3 mt-3">
+                            <div id="auditoryBar" class="bg-green-600 h-3 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center p-6 bg-orange-50 rounded-xl">
+                        <div class="text-4xl mb-3">✋</div>
+                        <h3 class="text-xl font-bold text-orange-600 mb-2">Kinestetik</h3>
+                        <div class="text-3xl font-bold text-orange-800" id="kinestheticScore">0</div>
+                        <div class="w-full bg-orange-200 rounded-full h-3 mt-3">
+                            <div id="kinestheticBar" class="bg-orange-600 h-3 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="dominantStyle" class="text-center p-6 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl mb-6">
+                    <h3 class="text-2xl font-bold mb-2">Gaya Belajar Dominan Anda:</h3>
+                    <div class="text-4xl font-bold" id="dominantStyleName"></div>
+                    <p class="mt-4 text-lg opacity-90" id="dominantStyleDescription"></p>
+                </div>
+
+                <!-- Form Input Data -->
+                <div id="dataForm" class="bg-gray-50 p-6 rounded-xl mb-6 hidden">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">📝 Lengkapi Data Anda</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap *</label>
+                            <input type="text" id="userName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Masukkan nama lengkap">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" id="userEmail" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="nama@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Usia</label>
+                            <input type="number" id="userAge" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Masukkan usia">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Pendidikan</label>
+                            <select id="userEducation" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                <option value="">Pilih tingkat pendidikan</option>
+                                <option value="SD">SD</option>
+                                <option value="SMP">SMP</option>
+                                <option value="SMA">SMA</option>
+                                <option value="Diploma">Diploma</option>
+                                <option value="S1">S1</option>
+                                <option value="S2">S2</option>
+                                <option value="S3">S3</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Catatan (Opsional)</label>
+                        <textarea id="userNotes" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Tambahkan catatan atau komentar..."></textarea>
+                    </div>
+                    <div class="flex justify-center space-x-4 mt-6">
+                        <button onclick="submitData()" class="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:from-blue-600 hover:to-blue-700 transition-all">
+                            ✅ Kirim Data
+                        </button>
+                        <button onclick="cancelSubmit()" class="bg-gray-400 text-white px-6 py-2 rounded-lg font-semibold hover:bg-gray-500 transition-all">
+                            ❌ Batal
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Success Message -->
+                <div id="successMessage" class="bg-green-50 border border-green-200 p-6 rounded-xl mb-6 hidden">
+                    <div class="text-center">
+                        <div class="text-4xl mb-3">✅</div>
+                        <h3 class="text-xl font-bold text-green-800 mb-2">Data Berhasil Dikirim!</h3>
+                        <p class="text-green-700">Terima kasih telah mengikuti tes gaya belajar. Data Anda telah tersimpan dengan aman.</p>
+                        <div class="mt-4 p-4 bg-white rounded-lg">
+                            <p class="text-sm text-gray-600">ID Hasil: <span id="resultId" class="font-mono font-bold"></span></p>
+                            <p class="text-sm text-gray-600 mt-1">Waktu: <span id="submitTime"></span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-blue-800 mb-2">Tips untuk Pembelajar Visual:</h4>
+                        <ul class="text-sm text-blue-700 space-y-1">
+                            <li>• Gunakan diagram dan peta pikiran</li>
+                            <li>• Buat catatan berwarna-warni</li>
+                            <li>• Gunakan highlighter untuk teks penting</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-green-800 mb-2">Tips untuk Pembelajar Auditori:</h4>
+                        <ul class="text-sm text-green-700 space-y-1">
+                            <li>• Rekam dan dengarkan materi</li>
+                            <li>• Diskusi dengan teman</li>
+                            <li>• Baca materi dengan suara keras</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-orange-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-orange-800 mb-2">Tips untuk Pembelajar Kinestetik:</h4>
+                        <ul class="text-sm text-orange-700 space-y-1">
+                            <li>• Praktikkan langsung materi</li>
+                            <li>• Gunakan model dan manipulatif</li>
+                            <li>• Belajar sambil bergerak</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="text-center mt-8 space-y-4">
+                    <button id="sendDataBtn" onclick="sendTestData()" class="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-8 py-3 rounded-lg font-semibold hover:from-green-600 hover:to-emerald-600 transition-all mr-4">
+                        📤 Kirim Data ke Spreadsheet
+                    </button>
+                    <button onclick="restartQuiz()" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-3 rounded-lg font-semibold hover:from-purple-600 hover:to-pink-600 transition-all">
+                        🔄 Ulangi Tes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                options: [
+                    { text: "Jika saya mengerjakan sesuatu, saya selalu membaca instruksinya terlebih dahulu.", type: "visual" },
+                    { text: "Saya lebih suka mendengarkan informasi yang ada dikaset daripada membaca buku", type: "auditory" },
+                    { text: "Saya lebih suka berolah raga daripada membaca buku.", type: "kinesthetic" }
+                ]
+            },
+            {
+                options: [
+                    { text: "Saya lebih suka membaca daripada mendengarkan ceramah", type: "visual" },
+                    { text: "Disaat saya sendiri, saya biasanya memainkan music atau lagu atau nyanyian.", type: "auditory" },
+                    { text: "Ruangan belajar, meja belajar, kamar tidur atau rumah saya biasanya berantakan atau tidak teratur.", type: "kinesthetic" }
+                ]
+            },
+            {
+                options: [
+                    { text: "Saya selalu dapat menunjukkan arah Utara dan Selatan dimanapun saya berada", type: "visual" },
+                    { text: "Saat saya berbicara, saya suka mengatakan, \"saya mendengar anda, itu terdengar bagus\"", type: "auditory" },
+                    { text: "Saya suka merancang, mengerjakan dan membuat sesuatu dengan kedua tangan saya", type: "kinesthetic" }
+                ]
+            },
+            {
+                options: [
+                    { text: "Saya suka menulis surat atau buku harian", type: "visual" },
+                    { text: "Saya tahu hampir semua kata-kata dari lagu yang saya dengar", type: "auditory" },
+                    { text: "Saya suka olahraga dan saya rasa saya adalah olahragawan yang baik", type: "kinesthetic" }
+                ]
+            },
+            {
+                options: [
+                    { text: "Ketika mendengar orang lain berbicara, saya biasanya membuat gambaran dalam pikiran saya dari apa yang mereka katakan", type: "visual" },
+                    { text: "Mudah sekali bagi saya untuk mengobrol dalam waktu yang lama dengan teman saya saat berbicara ditelepon", type: "auditory" },
+                    { text: "Saya biasanya mengatakan, \"saya rasa, saya perlu menemukan pijakan atas hal ini, atau saya ingin bisa menangani hal ini\"", type: "kinesthetic" }
+                ]
+            },
+            {
+                options: [
+                    { text: "Saat melihat obyek dalam bentuk gambar, saya dengan mudah dapat mengenali obyek yang sama meskipun posisi obyek itu diputar atau diubah.", type: "visual" },
+                    { text: "Tanpa music hidup amat membosankan", type: "auditory" },
+                    { text: "Saat mengingat suatu pengalaman, saya seringkali ingat bagaimana perasaan saya terhadap pengalaman itu", type: "kinesthetic" }
+                ]
+            },
+            {
+                options: [
+                    { text: "Saat mengingat suatu pengalaman, saya seringkali melihat pengalaman itu dalam bentuk gambar dipikiran saya.", type: "visual" },
+                    { text: "Saya sangat senang berkumpul, biasanya dapat dengan mudah berbicara dengan siapa saja", type: "auditory" },
+                    { text: "Saya lebih suka melakukan contoh peragaan daripada membuat laporan tertulis tentang suatu kejadian", type: "kinesthetic" }
+                ]
+            },
+            {
+                options: [
+                    { text: "Saya sering mencoret-coret kertas saat berbicara di telepon atau dalam suatu pertemuan.", type: "visual" },
+                    { text: "Saat mengingat suatu pengalaman, saya seringkali mendengar suara dan berbicara pada diri saya mengenai pengalaman itu", type: "auditory" },
+                    { text: "Saya biasanya berbicara dengan perlahan", type: "kinesthetic" }
+                ]
+            },
+            {
+                options: [
+                    { text: "Saya lebih suka membacakan cerita daripada mendengarkan cerita", type: "visual" },
+                    { text: "Saya lebih suka seni music daripada seni lukis", type: "auditory" },
+                    { text: "Tulisan tangan saya biasanya tidak rapi", type: "kinesthetic" }
+                ]
+            },
+            {
+                options: [
+                    { text: "Saya dapat dengan cepat melakukan penjumlahan dan perkalian dalam pikiran saya", type: "visual" },
+                    { text: "Saya lebih suka berbicara daripada menulis", type: "auditory" },
+                    { text: "Saya biasanya menggunakan jari saya untuk menunjuk kalimat yang saya baca.", type: "kinesthetic" }
+                ]
+            },
+            {
+                options: [
+                    { text: "Saya suka mengeja dan saya pikir saya pintar mengeja kata-kata", type: "visual" },
+                    { text: "Saya akan sangat terganggu apabila ada orang berbicara pada saat saya sedang menonton televisi", type: "auditory" },
+                    { text: "Saya paling mudah belajar sambil mempraktekkan atau melakukan. Sangat sulit bagi saya untuk duduk diam", type: "kinesthetic" }
+                ]
+            },
+            {
+                options: [
+                    { text: "Saya suka mencatat perintah atau instruksi yang disampaikan kepada saya", type: "visual" },
+                    { text: "Saya dapat mengingat dengan mudah apa yang dikatakan orang", type: "auditory" },
+                    { text: "Saya lebih suka belajar dengan cara langsung mencoba", type: "kinesthetic" }
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let answers = [];
+        let scores = { visual: 0, auditory: 0, kinesthetic: 0 };
+        let participantInfo = {};
+
+        function displayQuestion() {
+            const question = questions[currentQuestion];
+            const optionsContainer = document.getElementById('optionsContainer');
+            
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-purple-400 hover:bg-purple-50 transition-all';
+                optionDiv.innerHTML = `
+                    <label class="flex items-start cursor-pointer">
+                        <input type="radio" name="question${currentQuestion}" value="${option.type}" class="mt-1 mr-4 text-purple-600">
+                        <span class="text-gray-700 leading-relaxed">${option.text}</span>
+                    </label>
+                `;
+                
+                optionDiv.addEventListener('click', () => {
+                    const radio = optionDiv.querySelector('input[type="radio"]');
+                    radio.checked = true;
+                    selectOption(option.type);
+                });
+                
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            // Update progress
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('questionCounter').textContent = `Pertanyaan ${currentQuestion + 1} dari ${questions.length}`;
+
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').disabled = true;
+        }
+
+        function selectOption(type) {
+            answers[currentQuestion] = type;
+            document.getElementById('nextBtn').disabled = false;
+            
+            // Visual feedback for selected option
+            const options = document.querySelectorAll('#optionsContainer > div');
+            options.forEach(option => {
+                option.classList.remove('border-purple-500', 'bg-purple-100');
+                option.classList.add('border-gray-200');
+            });
+            
+            const selectedOption = document.querySelector('input[type="radio"]:checked').closest('div');
+            selectedOption.classList.remove('border-gray-200');
+            selectedOption.classList.add('border-purple-500', 'bg-purple-100');
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                displayQuestion();
+            } else {
+                calculateResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+                
+                // Restore previous answer if exists
+                if (answers[currentQuestion]) {
+                    const radio = document.querySelector(`input[value="${answers[currentQuestion]}"]`);
+                    if (radio) {
+                        radio.checked = true;
+                        selectOption(answers[currentQuestion]);
+                    }
+                }
+            }
+        }
+
+        function calculateResults() {
+            // Reset scores
+            scores = { visual: 0, auditory: 0, kinesthetic: 0 };
+            
+            // Count answers
+            answers.forEach(answer => {
+                if (answer) scores[answer]++;
+            });
+
+            // Show results
+            document.getElementById('quizContainer').style.display = 'none';
+            document.querySelector('.flex.justify-between').style.display = 'none';
+            document.getElementById('resultsContainer').classList.remove('hidden');
+
+            // Display scores
+            document.getElementById('visualScore').textContent = scores.visual;
+            document.getElementById('auditoryScore').textContent = scores.auditory;
+            document.getElementById('kinestheticScore').textContent = scores.kinesthetic;
+
+            // Calculate percentages and update bars
+            const total = scores.visual + scores.auditory + scores.kinesthetic;
+            const visualPercent = (scores.visual / total) * 100;
+            const auditoryPercent = (scores.auditory / total) * 100;
+            const kinestheticPercent = (scores.kinesthetic / total) * 100;
+
+            setTimeout(() => {
+                document.getElementById('visualBar').style.width = visualPercent + '%';
+                document.getElementById('auditoryBar').style.width = auditoryPercent + '%';
+                document.getElementById('kinestheticBar').style.width = kinestheticPercent + '%';
+            }, 500);
+
+            // Determine dominant style
+            let dominantStyle = 'visual';
+            let dominantScore = scores.visual;
+            
+            if (scores.auditory > dominantScore) {
+                dominantStyle = 'auditory';
+                dominantScore = scores.auditory;
+            }
+            
+            if (scores.kinesthetic > dominantScore) {
+                dominantStyle = 'kinesthetic';
+                dominantScore = scores.kinesthetic;
+            }
+
+            const styleInfo = {
+                visual: {
+                    name: '👁️ VISUAL',
+                    description: 'Anda belajar paling baik melalui gambar, diagram, dan representasi visual. Anda suka melihat informasi dalam bentuk grafik dan warna.'
+                },
+                auditory: {
+                    name: '👂 AUDITORI',
+                    description: 'Anda belajar paling baik melalui mendengar dan berbicara. Anda suka diskusi, musik, dan instruksi verbal.'
+                },
+                kinesthetic: {
+                    name: '✋ KINESTETIK',
+                    description: 'Anda belajar paling baik melalui gerakan dan sentuhan. Anda suka belajar sambil melakukan dan bereksperimen langsung.'
+                }
+            };
+
+            document.getElementById('dominantStyleName').textContent = styleInfo[dominantStyle].name;
+            document.getElementById('dominantStyleDescription').textContent = styleInfo[dominantStyle].description;
+        }
+
+        function sendTestData() {
+            // Show loading state
+            const sendBtn = document.getElementById('sendDataBtn');
+            const originalText = sendBtn.innerHTML;
+            sendBtn.innerHTML = '⏳ Mengirim Data...';
+            sendBtn.disabled = true;
+            
+            // Prepare data to send
+            const testData = {
+                // Personal Information
+                nama: participantInfo.name,
+                kelas: participantInfo.class,
+                jurusan: participantInfo.major,
+                usia: participantInfo.age,
+                tanggalTes: participantInfo.testDate,
+                
+                // Test Results
+                skorVisual: scores.visual,
+                skorAuditori: scores.auditory,
+                skorKinestetik: scores.kinesthetic,
+                gayaBelajarDominan: getDominantStyle(),
+                
+                // Additional Info
+                waktuPengiriman: new Date().toLocaleString('id-ID'),
+                idHasil: generateResultId()
+            };
+            
+            // Send to Google Apps Script
+            fetch('https://script.google.com/macros/s/AKfycbxJIgeEz5lokSsGRTkteOSMn07pUaMzAy9SooulTqrkXCzrFNOxCmqg699TC9w4_wxsUg/exec', {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(testData)
+            })
+            .then(() => {
+                // Success
+                sendBtn.innerHTML = '✅ Data Terkirim!';
+                sendBtn.style.backgroundColor = '#10b981';
+                showNotification('Data berhasil dikirim ke spreadsheet!', 'success');
+                
+                // Show success details
+                setTimeout(() => {
+                    document.getElementById('successMessage').classList.remove('hidden');
+                    document.getElementById('resultId').textContent = testData.idHasil;
+                    document.getElementById('submitTime').textContent = testData.waktuPengiriman;
+                }, 1000);
+            })
+            .catch((error) => {
+                // Error
+                console.error('Error:', error);
+                sendBtn.innerHTML = '❌ Gagal Kirim';
+                sendBtn.style.backgroundColor = '#ef4444';
+                showNotification('Gagal mengirim data. Silakan coba lagi.', 'error');
+                
+                // Reset button after 3 seconds
+                setTimeout(() => {
+                    sendBtn.innerHTML = originalText;
+                    sendBtn.style.backgroundColor = '';
+                    sendBtn.disabled = false;
+                }, 3000);
+            });
+        }
+
+        function cancelSubmit() {
+            document.getElementById('dataForm').classList.add('hidden');
+            document.getElementById('sendDataBtn').style.display = 'inline-block';
+        }
+
+        function submitData() {
+            const userName = document.getElementById('userName').value.trim();
+            
+            if (!userName) {
+                showNotification('Nama lengkap harus diisi!', 'error');
+                return;
+            }
+
+            // Collect all data
+            const userData = {
+                // Personal Information
+                participantInfo: participantInfo,
+                
+                // Additional Contact Info
+                contactInfo: {
+                    name: userName,
+                    email: document.getElementById('userEmail').value.trim(),
+                    age: document.getElementById('userAge').value,
+                    education: document.getElementById('userEducation').value,
+                    notes: document.getElementById('userNotes').value.trim()
+                },
+                
+                // Test Results
+                testResults: {
+                    visual: scores.visual,
+                    auditory: scores.auditory,
+                    kinesthetic: scores.kinesthetic,
+                    dominantStyle: getDominantStyle(),
+                    answers: answers
+                },
+                timestamp: new Date().toISOString(),
+                resultId: generateResultId()
+            };
+
+            // Simulate data submission (in real app, this would be sent to server)
+            setTimeout(() => {
+                // Hide form and show success message
+                document.getElementById('dataForm').classList.add('hidden');
+                document.getElementById('successMessage').classList.remove('hidden');
+                
+                // Display result info
+                document.getElementById('resultId').textContent = userData.resultId;
+                document.getElementById('submitTime').textContent = new Date().toLocaleString('id-ID');
+                
+                // Store data locally (for demo purposes)
+                localStorage.setItem('learningStyleTest_' + userData.resultId, JSON.stringify(userData));
+                
+                showNotification('Data berhasil dikirim!', 'success');
+            }, 1000);
+        }
+
+        function getDominantStyle() {
+            let dominantStyle = 'visual';
+            let dominantScore = scores.visual;
+            
+            if (scores.auditory > dominantScore) {
+                dominantStyle = 'auditory';
+                dominantScore = scores.auditory;
+            }
+            
+            if (scores.kinesthetic > dominantScore) {
+                dominantStyle = 'kinesthetic';
+                dominantScore = scores.kinesthetic;
+            }
+            
+            return dominantStyle;
+        }
+
+        function generateResultId() {
+            return 'LST-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substr(2, 4).toUpperCase();
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg text-white font-semibold z-50 ${
+                type === 'success' ? 'bg-green-500' : 'bg-red-500'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            answers = [];
+            scores = { visual: 0, auditory: 0, kinesthetic: 0 };
+            participantInfo = {};
+            
+            // Reset all forms and messages
+            document.getElementById('dataForm').classList.add('hidden');
+            document.getElementById('successMessage').classList.add('hidden');
+            document.getElementById('sendDataBtn').style.display = 'inline-block';
+            
+            // Clear all form inputs
+            document.getElementById('userName').value = '';
+            document.getElementById('userEmail').value = '';
+            document.getElementById('userAge').value = '';
+            document.getElementById('userEducation').value = '';
+            document.getElementById('userNotes').value = '';
+            
+            // Clear personal info form
+            document.getElementById('participantName').value = '';
+            document.getElementById('participantClass').value = '';
+            document.getElementById('participantMajor').value = '';
+            document.getElementById('participantAge').value = '';
+            document.getElementById('testDate').value = new Date().toISOString().split('T')[0];
+            
+            // Hide quiz elements
+            document.getElementById('progressContainer').classList.add('hidden');
+            document.getElementById('questionCounterContainer').classList.add('hidden');
+            document.getElementById('quizContainer').classList.add('hidden');
+            document.getElementById('navigationButtons').classList.add('hidden');
+            document.getElementById('resultsContainer').classList.add('hidden');
+            
+            // Show personal info form
+            document.getElementById('personalInfoContainer').classList.remove('hidden');
+        }
+
+        // Set today's date
+        document.getElementById('testDate').value = new Date().toISOString().split('T')[0];
+
+        // Personal Info Form Handler
+        document.getElementById('personalInfoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect participant info
+            participantInfo = {
+                name: document.getElementById('participantName').value.trim(),
+                class: document.getElementById('participantClass').value.trim(),
+                major: document.getElementById('participantMajor').value,
+                age: document.getElementById('participantAge').value,
+                testDate: document.getElementById('testDate').value
+            };
+            
+            // Validate required fields
+            if (!participantInfo.name || !participantInfo.class || !participantInfo.major || !participantInfo.age) {
+                showNotification('Mohon lengkapi semua field yang wajib diisi!', 'error');
+                return;
+            }
+            
+            // Start the quiz
+            startQuiz();
+        });
+
+        function startQuiz() {
+            // Hide personal info form
+            document.getElementById('personalInfoContainer').classList.add('hidden');
+            
+            // Show quiz elements
+            document.getElementById('progressContainer').classList.remove('hidden');
+            document.getElementById('questionCounterContainer').classList.remove('hidden');
+            document.getElementById('quizContainer').classList.remove('hidden');
+            document.getElementById('navigationButtons').classList.remove('hidden');
+            
+            // Initialize first question
+            displayQuestion();
+            
+            showNotification('Selamat datang ' + participantInfo.name + '! Tes dimulai.', 'success');
+        }
+
+        // Event listeners
+        document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+        document.getElementById('prevBtn').addEventListener('click', prevQuestion);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98f047f940b09f92',t:'MTc2MDU0MTQyMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

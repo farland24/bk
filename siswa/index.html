@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Data Siswa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .uppercase-input {
+            text-transform: uppercase;
+        }
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .input-focus {
+            transition: all 0.3s ease;
+        }
+        .input-focus:focus {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-100 min-h-screen font-sans relative overflow-x-hidden">
+    <!-- Background decorative elements -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-purple-300 to-blue-300 rounded-full opacity-20 floating-animation"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-indigo-300 to-purple-300 rounded-full opacity-20 floating-animation" style="animation-delay: -3s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-blue-200 to-purple-200 rounded-full opacity-10 floating-animation" style="animation-delay: -1.5s;"></div>
+    </div>
+
+    <div class="container mx-auto px-4 py-12 relative z-10">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <div class="inline-block p-4 bg-white/20 backdrop-blur-sm rounded-2xl mb-6 floating-animation">
+                <svg class="w-16 h-16 mx-auto text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+            </div>
+            <h1 class="text-5xl font-bold gradient-text mb-4">Aplikasi Data Siswa</h1>
+            <p class="text-gray-600 text-lg font-medium">Sistem Pendataan Informasi Diri Siswa Modern</p>
+            <div class="w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="max-w-2xl mx-auto mb-12">
+            <div class="glass-effect rounded-2xl p-6 card-hover">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-sm font-semibold text-indigo-700" id="step-text">Langkah 1 dari 2</span>
+                    <span class="text-sm text-gray-600 font-medium" id="progress-text">Data Pribadi</span>
+                </div>
+                <div class="w-full bg-gradient-to-r from-gray-200 to-gray-300 rounded-full h-3 shadow-inner">
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 h-3 rounded-full transition-all duration-500 shadow-lg" id="progress-bar" style="width: 50%"></div>
+                </div>
+                <div class="flex justify-between mt-3 text-xs text-gray-500">
+                    <span>🏠 Data Pribadi</span>
+                    <span>📋 Informasi Khusus</span>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+        <!-- Navigation Menu -->
+        <div class="max-w-4xl mx-auto mb-8">
+            <div class="glass-effect rounded-2xl p-4 card-hover">
+                <div class="flex justify-center space-x-4">
+                    <button id="studentMenuBtn" class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                        <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                        Input Data Siswa
+                    </button>
+                    <button id="adminMenuBtn" class="bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                        <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        Menu Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Container -->
+        <div class="max-w-4xl mx-auto" id="studentSection">
+            <!-- Halaman 1: Data Pribadi -->
+            <div id="page1" class="glass-effect rounded-3xl shadow-2xl p-10 card-hover">
+                <div class="text-center mb-8">
+                    <div class="inline-block p-3 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl font-bold gradient-text mb-2">Data Pribadi Siswa</h2>
+                    <p class="text-gray-600">Lengkapi informasi pribadi Anda dengan benar</p>
+                </div>
+                
+                <form id="personalForm" class="space-y-6">
+                    <div class="space-y-6">
+                        <!-- Nama -->
+                        <div class="group">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3 group-hover:text-indigo-600 transition-colors">
+                                <span class="flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                    </svg>
+                                    Nama Lengkap
+                                </span>
+                            </label>
+                            <input type="text" id="nama" class="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 uppercase-input input-focus bg-white/70 backdrop-blur-sm" placeholder="MASUKKAN NAMA LENGKAP" required>
+                        </div>
+
+                        <!-- Kelas -->
+                        <div class="group">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3 group-hover:text-indigo-600 transition-colors">
+                                <span class="flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                    </svg>
+                                    Kelas
+                                </span>
+                            </label>
+                            <select id="kelas" class="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 input-focus bg-white/70 backdrop-blur-sm" required>
+                                <option value="">Pilih Kelas</option>
+                                <option value="X">X</option>
+                                <option value="XI">XI</option>
+                                <option value="XII">XII</option>
+                            </select>
+                        </div>
+
+                        <!-- Jurusan -->
+                        <div class="group">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3 group-hover:text-indigo-600 transition-colors">
+                                <span class="flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                    </svg>
+                                    Jurusan
+                                </span>
+                            </label>
+                            <select id="jurusan" class="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 input-focus bg-white/70 backdrop-blur-sm" required>
+                                <option value="">Pilih Jurusan</option>
+                                <option value="TJKT 1">TJKT 1</option>
+                                <option value="TJKT 2">TJKT 2</option>
+                                <option value="PM 1">PM 1</option>
+                                <option value="PM 2">PM 2</option>
+                                <option value="DKV 1">DKV 1</option>
+                                <option value="DKV 2">DKV 2</option>
+                                <option value="PS 1">PS 1</option>
+                                <option value="PS 2">PS 2</option>
+                                <option value="MPLB 1">MPLB 1</option>
+                                <option value="MPLB 2">MPLB 2</option>
+                                <option value="MPLB 3">MPLB 3</option>
+                            </select>
+                        </div>
+
+                        <!-- Alamat -->
+                        <div class="group">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3 group-hover:text-indigo-600 transition-colors">
+                                <span class="flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                    Alamat
+                                </span>
+                            </label>
+                            <textarea id="alamat" rows="3" class="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 uppercase-input input-focus bg-white/70 backdrop-blur-sm resize-none" placeholder="MASUKKAN ALAMAT LENGKAP" required></textarea>
+                        </div>
+
+                        <!-- Nama Orang Tua -->
+                        <div class="group">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3 group-hover:text-indigo-600 transition-colors">
+                                <span class="flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                    </svg>
+                                    Nama Orang Tua
+                                </span>
+                            </label>
+                            <input type="text" id="orangTua" class="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 uppercase-input input-focus bg-white/70 backdrop-blur-sm" placeholder="NAMA ORANG TUA" required>
+                        </div>
+
+                        <!-- Pekerjaan Orang Tua -->
+                        <div class="group">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3 group-hover:text-indigo-600 transition-colors">
+                                <span class="flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                    Pekerjaan Orang Tua
+                                </span>
+                            </label>
+                            <input type="text" id="pekerjaanOrangTua" class="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 uppercase-input input-focus bg-white/70 backdrop-blur-sm" placeholder="PEKERJAAN ORANG TUA" required>
+                        </div>
+
+                        <!-- Hobi -->
+                        <div class="group">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3 group-hover:text-indigo-600 transition-colors">
+                                <span class="flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                    </svg>
+                                    Hobi
+                                </span>
+                            </label>
+                            <input type="text" id="hobi" class="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 input-focus bg-white/70 backdrop-blur-sm" placeholder="Masukkan hobi Anda" required>
+                        </div>
+
+                        <!-- Cita-cita -->
+                        <div class="group">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3 group-hover:text-indigo-600 transition-colors">
+                                <span class="flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                                    </svg>
+                                    Cita-cita
+                                </span>
+                            </label>
+                            <input type="text" id="citaCita" class="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 input-focus bg-white/70 backdrop-blur-sm" placeholder="Masukkan cita-cita Anda" required>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-8">
+                        <button type="submit" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold py-4 px-10 rounded-2xl transition-all duration-300 flex items-center shadow-lg hover:shadow-xl transform hover:scale-105">
+                            <span class="mr-3">Lanjut ke Informasi Khusus</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Halaman 2: Informasi Khusus -->
+            <div id="page2" class="glass-effect rounded-3xl shadow-2xl p-10 card-hover hidden">
+                <div class="text-center mb-8">
+                    <div class="inline-block p-3 bg-gradient-to-r from-purple-500 to-indigo-600 rounded-2xl mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl font-bold gradient-text mb-2">Informasi Khusus</h2>
+                    <p class="text-gray-600">Ceritakan lebih detail tentang diri Anda</p>
+                </div>
+                
+                <form id="specialForm" class="space-y-6">
+                    <!-- Kelebihan -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">1. Kelebihan apa yang kamu miliki? (Minimal 3 | di tulis sambung pisahkan dengan koma) Contoh: 1. memasak, 2. mengobrol</label>
+                        <textarea id="kelebihan" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Sebutkan minimal 3 kelebihan yang Anda miliki..." required></textarea>
+                    </div>
+
+                    <!-- Kekurangan -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">2. Kekurangan apa yang kamu miliki? (Minimal 3)Contoh: 1. memasak, 2. mengobrol</label>
+                        <textarea id="kekurangan" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Sebutkan minimal 3 kekurangan yang Anda miliki..." required></textarea>
+                    </div>
+
+                    <!-- Mata Pelajaran Disukai -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">3. Mata pelajaran apa yang paling disukai?</label>
+                        <input type="text" id="mapelDisukai" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Mata pelajaran yang paling disukai" required>
+                    </div>
+
+                    <!-- Mata Pelajaran Tidak Disukai -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">4. Mata pelajaran apa yang tidak disukai?</label>
+                        <input type="text" id="mapelTidakDisukai" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Mata pelajaran yang tidak disukai" required>
+                    </div>
+
+                    <!-- Nilai Tinggi -->
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">5. Mata pelajaran dengan nilai tinggi</label>
+                            <input type="text" id="mapelNilaiTinggi" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Nama mata pelajaran" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nilai</label>
+                            <input type="number" id="nilaiTinggi" min="0" max="100" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Nilai" required>
+                        </div>
+                    </div>
+
+                    <!-- Nilai Rendah -->
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">6. Mata pelajaran dengan nilai rendah</label>
+                            <input type="text" id="mapelNilaiRendah" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Nama mata pelajaran" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nilai</label>
+                            <input type="number" id="nilaiRendah" min="0" max="100" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Nilai" required>
+                        </div>
+                    </div>
+
+                    <!-- Jurusan Diinginkan -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">7. Jurusan apa yang kamu inginkan? Ceritakan alasannya</label>
+                        <textarea id="jurusanDiinginkan" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Sebutkan jurusan yang diinginkan dan alasannya..." required></textarea>
+                    </div>
+
+                    <!-- Jurusan Orang Tua -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">8. Jurusan apa yang diinginkan orang tua kamu?</label>
+                        <input type="text" id="jurusanOrangTua" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Jurusan yang diinginkan orang tua" required>
+                    </div>
+
+                    <div class="flex justify-between pt-8">
+                        <button type="button" id="backBtn" class="bg-gradient-to-r from-gray-500 to-gray-600 hover:from-gray-600 hover:to-gray-700 text-white font-semibold py-4 px-8 rounded-2xl transition-all duration-300 flex items-center shadow-lg hover:shadow-xl transform hover:scale-105">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                            <span>Kembali</span>
+                        </button>
+                        <button type="submit" class="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold py-4 px-10 rounded-2xl transition-all duration-300 flex items-center shadow-lg hover:shadow-xl transform hover:scale-105">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                            </svg>
+                            <span>Simpan & Kirim Data</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Halaman Hasil -->
+            <div id="resultPage" class="glass-effect rounded-3xl shadow-2xl p-10 card-hover hidden">
+                <div class="text-center mb-8">
+                    <div class="w-20 h-20 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6 floating-animation">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-4xl font-bold gradient-text mb-4">Data Berhasil Disimpan!</h2>
+                    <p class="text-gray-600 text-lg">Terima kasih telah mengisi data dengan lengkap</p>
+                    <div class="w-24 h-1 bg-gradient-to-r from-green-400 to-emerald-500 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div id="summaryData" class="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-8 mb-8 shadow-inner border border-gray-100">
+                    <!-- Data summary akan ditampilkan di sini -->
+                </div>
+
+                <div class="text-center">
+                    <button id="newEntryBtn" class="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-semibold py-4 px-10 rounded-2xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                        Input Data Baru
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Modal -->
+        <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full">
+                <div class="p-8">
+                    <div class="text-center mb-6">
+                        <div class="inline-block p-3 bg-gradient-to-r from-red-500 to-pink-600 rounded-2xl mb-4">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold gradient-text mb-2">Login Admin</h3>
+                        <p class="text-gray-600">Masukkan password untuk mengakses panel admin</p>
+                    </div>
+                    
+                    <form id="loginForm" class="space-y-6">
+                        <div class="group">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">
+                                <span class="flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                    </svg>
+                                    Password Admin
+                                </span>
+                            </label>
+                            <input type="password" id="adminPassword" class="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-red-100 focus:border-red-500 input-focus bg-white/70 backdrop-blur-sm" placeholder="Masukkan password admin" required>
+                        </div>
+                        
+                        <div id="loginError" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                Password salah! Silakan coba lagi.
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between space-x-4">
+                            <button type="button" id="cancelLogin" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                                Batal
+                            </button>
+                            <button type="submit" class="flex-1 bg-gradient-to-r from-red-500 to-pink-600 hover:from-red-600 hover:to-pink-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                                <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+                                </svg>
+                                Login
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Section -->
+        <div class="max-w-7xl mx-auto hidden" id="adminSection">
+            <div class="glass-effect rounded-3xl shadow-2xl p-10 card-hover">
+                <div class="text-center mb-8">
+                    <div class="inline-block p-3 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-2xl mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl font-bold gradient-text mb-2">Panel Admin</h2>
+                    <p class="text-gray-600">Kelola dan lihat data siswa yang telah terdaftar</p>
+                </div>
+
+                <!-- Search and Controls -->
+                <div class="mb-8 space-y-4">
+                    <div class="flex flex-col lg:flex-row gap-4 items-center justify-between">
+                        <div class="flex flex-col md:flex-row gap-4 flex-1">
+                            <div class="flex-1 max-w-md">
+                                <div class="relative">
+                                    <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                    </svg>
+                                    <input type="text" id="searchInput" class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500 input-focus bg-white/70 backdrop-blur-sm" placeholder="Cari berdasarkan nama siswa...">
+                                </div>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <select id="jurusanFilter" class="px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500 input-focus bg-white/70 backdrop-blur-sm font-medium">
+                                    <option value="">Semua Jurusan</option>
+                                    <option value="TJKT 1">TJKT 1</option>
+                                    <option value="TJKT 2">TJKT 2</option>
+                                    <option value="PM 1">PM 1</option>
+                                    <option value="PM 2">PM 2</option>
+                                    <option value="DKV 1">DKV 1</option>
+                                    <option value="DKV 2">DKV 2</option>
+                                    <option value="PS 1">PS 1</option>
+                                    <option value="PS 2">PS 2</option>
+                                    <option value="MPLB 1">MPLB 1</option>
+                                    <option value="MPLB 2">MPLB 2</option>
+                                    <option value="MPLB 3">MPLB 3</option>
+                                </select>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <select id="sortSelect" class="px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500 input-focus bg-white/70 backdrop-blur-sm font-medium">
+                                    <option value="default">Urutkan berdasarkan</option>
+                                    <option value="nama-asc">Nama A-Z</option>
+                                    <option value="nama-desc">Nama Z-A</option>
+                                    <option value="kelas-asc">Kelas A-Z</option>
+                                    <option value="jurusan-asc">Jurusan A-Z</option>
+                                    <option value="tanggal-desc">Terbaru</option>
+                                    <option value="tanggal-asc">Terlama</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <button id="loadDataBtn" class="bg-gradient-to-r from-blue-500 to-cyan-600 hover:from-blue-600 hover:to-cyan-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 flex items-center shadow-lg hover:shadow-xl transform hover:scale-105">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                </svg>
+                                Muat Data
+                            </button>
+                            <button id="printAllBtn" class="bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 flex items-center shadow-lg hover:shadow-xl transform hover:scale-105">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                                </svg>
+                                Cetak Semua
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Data Count -->
+                    <div class="text-center">
+                        <span id="dataCount" class="text-sm text-gray-600 bg-gray-100 px-4 py-2 rounded-full">Total: 0 siswa</span>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="text-center py-12 hidden">
+                    <svg class="animate-spin w-12 h-12 mx-auto text-emerald-500 mb-4" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <p class="text-gray-600">Memuat data dari Google Sheets...</p>
+                </div>
+
+                <!-- No Data State -->
+                <div id="noDataState" class="text-center py-12 hidden">
+                    <svg class="w-16 h-16 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <p class="text-gray-600 text-lg">Belum ada data siswa</p>
+                    <p class="text-gray-500">Klik "Muat Data" untuk mengambil data dari Google Sheets</p>
+                </div>
+
+                <!-- Data Table -->
+                <div id="dataTable" class="hidden">
+                    <div class="overflow-x-auto bg-white rounded-2xl shadow-inner border border-gray-100">
+                        <table class="w-full">
+                            <thead class="bg-gradient-to-r from-emerald-50 to-teal-50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">No</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Nama</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Kelas</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Jurusan</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Tanggal Input</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody" class="divide-y divide-gray-200">
+                                <!-- Data akan dimuat di sini -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold gradient-text">Detail Data Siswa</h3>
+                    <button id="closeModal" class="text-gray-400 hover:text-gray-600 transition-colors">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="modalContent" class="space-y-6">
+                    <!-- Content will be loaded here -->
+                </div>
+                <div class="flex justify-end mt-8 space-x-4">
+                    <button id="printSingleBtn" class="bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 flex items-center shadow-lg hover:shadow-xl transform hover:scale-105">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        Cetak Data Ini
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <script>
+        // Data storage
+        let studentData = {};
+        let allStudentData = [];
+        let filteredData = [];
+
+        // Form elements
+        const personalForm = document.getElementById('personalForm');
+        const specialForm = document.getElementById('specialForm');
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const resultPage = document.getElementById('resultPage');
+        const backBtn = document.getElementById('backBtn');
+        const newEntryBtn = document.getElementById('newEntryBtn');
+
+        const progressBar = document.getElementById('progress-bar');
+        const stepText = document.getElementById('step-text');
+        const progressText = document.getElementById('progress-text');
+
+        // Admin elements
+        const studentSection = document.getElementById('studentSection');
+        const adminSection = document.getElementById('adminSection');
+        const studentMenuBtn = document.getElementById('studentMenuBtn');
+        const adminMenuBtn = document.getElementById('adminMenuBtn');
+        const loadDataBtn = document.getElementById('loadDataBtn');
+        const searchInput = document.getElementById('searchInput');
+        const sortSelect = document.getElementById('sortSelect');
+        const jurusanFilter = document.getElementById('jurusanFilter');
+        const dataTable = document.getElementById('dataTable');
+        const tableBody = document.getElementById('tableBody');
+        const loadingState = document.getElementById('loadingState');
+        const noDataState = document.getElementById('noDataState');
+        const dataCount = document.getElementById('dataCount');
+        const detailModal = document.getElementById('detailModal');
+        const modalContent = document.getElementById('modalContent');
+        const closeModal = document.getElementById('closeModal');
+        const printAllBtn = document.getElementById('printAllBtn');
+        const printSingleBtn = document.getElementById('printSingleBtn');
+        
+        // Login elements
+        const loginModal = document.getElementById('loginModal');
+        const loginForm = document.getElementById('loginForm');
+        const adminPassword = document.getElementById('adminPassword');
+        const loginError = document.getElementById('loginError');
+        const cancelLogin = document.getElementById('cancelLogin');
+
+        // Google Apps Script Web App URL - Replace with your actual deployed URL
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyqDD0FmTRwDGGX9mDhcYCX5dHq93j0O1GZLNuITJZkDer2ed1WFSW_08FqMVN_EZYKYA/exec';
+        
+        // CSV URL from Google Sheets
+        const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSmV8TmCAh5ptsY_qYjb89gzgKY45OoZXXemE8pmZMgszKt8MmDIfrvBWvfygDQGPYsK1iP82vXlPs8/pub?gid=392773812&single=true&output=csv';
+        
+        // Admin password
+        const ADMIN_PASSWORD = 'Samarinda05';
+        let isAdminLoggedIn = false;
+
+        // Menu navigation
+        studentMenuBtn.addEventListener('click', function() {
+            studentSection.classList.remove('hidden');
+            adminSection.classList.add('hidden');
+            studentMenuBtn.classList.add('bg-gradient-to-r', 'from-indigo-500', 'to-purple-600');
+            studentMenuBtn.classList.remove('bg-gray-300', 'text-gray-700');
+            studentMenuBtn.classList.add('text-white');
+            adminMenuBtn.classList.remove('bg-gradient-to-r', 'from-emerald-500', 'to-teal-600', 'text-white');
+            adminMenuBtn.classList.add('bg-gray-300', 'text-gray-700');
+            
+            // Logout admin when switching to student menu
+            isAdminLoggedIn = false;
+        });
+
+        adminMenuBtn.addEventListener('click', function() {
+            // Show login modal instead of directly accessing admin panel
+            loginModal.classList.remove('hidden');
+            loginError.classList.add('hidden');
+            adminPassword.value = '';
+            adminPassword.focus();
+        });
+
+        // Login form submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = adminPassword.value;
+            
+            if (password === ADMIN_PASSWORD) {
+                // Correct password - show admin panel
+                isAdminLoggedIn = true;
+                loginModal.classList.add('hidden');
+                
+                // Switch to admin section
+                adminSection.classList.remove('hidden');
+                studentSection.classList.add('hidden');
+                adminMenuBtn.classList.add('bg-gradient-to-r', 'from-emerald-500', 'to-teal-600', 'text-white');
+                adminMenuBtn.classList.remove('bg-gray-300', 'text-gray-700');
+                studentMenuBtn.classList.remove('bg-gradient-to-r', 'from-indigo-500', 'to-purple-600', 'text-white');
+                studentMenuBtn.classList.add('bg-gray-300', 'text-gray-700');
+                
+                // Clear password field
+                adminPassword.value = '';
+                loginError.classList.add('hidden');
+            } else {
+                // Wrong password - show error
+                loginError.classList.remove('hidden');
+                adminPassword.value = '';
+                adminPassword.focus();
+                
+                // Shake animation for error
+                loginError.style.animation = 'shake 0.5s ease-in-out';
+                setTimeout(() => {
+                    loginError.style.animation = '';
+                }, 500);
+            }
+        });
+
+        // Cancel login
+        cancelLogin.addEventListener('click', function() {
+            loginModal.classList.add('hidden');
+            adminPassword.value = '';
+            loginError.classList.add('hidden');
+        });
+
+        // Close login modal when clicking outside
+        loginModal.addEventListener('click', function(e) {
+            if (e.target === loginModal) {
+                loginModal.classList.add('hidden');
+                adminPassword.value = '';
+                loginError.classList.add('hidden');
+            }
+        });
+
+        // Load data from Google Sheets CSV
+        loadDataBtn.addEventListener('click', async function() {
+            const button = this;
+            const originalText = button.innerHTML;
+            
+            // Show loading state
+            loadingState.classList.remove('hidden');
+            dataTable.classList.add('hidden');
+            noDataState.classList.add('hidden');
+            
+            button.disabled = true;
+            button.innerHTML = `
+                <svg class="animate-spin w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Memuat dari CSV...
+            `;
+
+            try {
+                const response = await fetch(CSV_URL);
+                const csvText = await response.text();
+                
+                // Parse CSV data
+                allStudentData = parseCSV(csvText);
+                filteredData = [...allStudentData];
+                
+                loadingState.classList.add('hidden');
+                
+                if (allStudentData.length === 0) {
+                    noDataState.classList.remove('hidden');
+                } else {
+                    populateJurusanFilter();
+                    applySort();
+                    renderTable();
+                    dataTable.classList.remove('hidden');
+                }
+                
+                updateDataCount();
+                
+            } catch (error) {
+                console.error('Error loading CSV data:', error);
+                loadingState.classList.add('hidden');
+                noDataState.classList.remove('hidden');
+                
+                // Show error message
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'text-center py-12';
+                errorDiv.innerHTML = `
+                    <svg class="w-16 h-16 mx-auto text-red-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <p class="text-red-600 text-lg font-medium">Gagal memuat data dari CSV</p>
+                    <p class="text-gray-500 mt-2">Periksa koneksi internet atau coba lagi</p>
+                `;
+                noDataState.innerHTML = errorDiv.innerHTML;
+                noDataState.classList.remove('hidden');
+            }
+            
+            button.disabled = false;
+            button.innerHTML = originalText;
+        });
+
+        // Search functionality
+        searchInput.addEventListener('input', function() {
+            applyFilters();
+        });
+
+        // Jurusan filter functionality
+        jurusanFilter.addEventListener('change', function() {
+            applyFilters();
+        });
+
+        // Apply filters function
+        function applyFilters() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            const selectedJurusan = jurusanFilter.value;
+            
+            filteredData = allStudentData.filter(student => {
+                // Check search term (nama)
+                const matchesSearch = searchTerm === '' || 
+                    (student.nama && student.nama.toLowerCase().includes(searchTerm));
+                
+                // Check jurusan filter
+                const matchesJurusan = selectedJurusan === '' || 
+                    (student.jurusan && student.jurusan === selectedJurusan);
+                
+                return matchesSearch && matchesJurusan;
+            });
+            
+            applySort();
+            renderTable();
+            updateDataCount();
+        }
+
+        // Sort functionality
+        sortSelect.addEventListener('change', function() {
+            applySort();
+            renderTable();
+        });
+
+        // Modal functionality
+        closeModal.addEventListener('click', function() {
+            detailModal.classList.add('hidden');
+        });
+
+        detailModal.addEventListener('click', function(e) {
+            if (e.target === detailModal) {
+                detailModal.classList.add('hidden');
+            }
+        });
+
+        // Print functionality
+        printAllBtn.addEventListener('click', function() {
+            if (filteredData.length === 0) {
+                alert('Tidak ada data untuk dicetak');
+                return;
+            }
+            printData(filteredData);
+        });
+
+        printSingleBtn.addEventListener('click', function() {
+            const studentData = JSON.parse(this.dataset.studentData);
+            printData([studentData]);
+        });
+
+
+
+        // Handle personal form submission
+        personalForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect personal data
+            studentData.nama = document.getElementById('nama').value;
+            studentData.kelas = document.getElementById('kelas').value;
+            studentData.jurusan = document.getElementById('jurusan').value;
+            studentData.alamat = document.getElementById('alamat').value;
+            studentData.orangTua = document.getElementById('orangTua').value;
+            studentData.pekerjaanOrangTua = document.getElementById('pekerjaanOrangTua').value;
+            studentData.hobi = document.getElementById('hobi').value;
+            studentData.citaCita = document.getElementById('citaCita').value;
+
+            // Switch to page 2
+            page1.classList.add('hidden');
+            page2.classList.remove('hidden');
+            
+            // Update progress
+            progressBar.style.width = '100%';
+            stepText.textContent = 'Langkah 2 dari 2';
+            progressText.textContent = 'Informasi Khusus';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        });
+
+        // Handle special form submission
+        specialForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Collect special information
+            studentData.kelebihan = document.getElementById('kelebihan').value;
+            studentData.kekurangan = document.getElementById('kekurangan').value;
+            studentData.mapelDisukai = document.getElementById('mapelDisukai').value;
+            studentData.mapelTidakDisukai = document.getElementById('mapelTidakDisukai').value;
+            studentData.mapelNilaiTinggi = document.getElementById('mapelNilaiTinggi').value;
+            studentData.nilaiTinggi = document.getElementById('nilaiTinggi').value;
+            studentData.mapelNilaiRendah = document.getElementById('mapelNilaiRendah').value;
+            studentData.nilaiRendah = document.getElementById('nilaiRendah').value;
+            studentData.jurusanDiinginkan = document.getElementById('jurusanDiinginkan').value;
+            studentData.jurusanOrangTua = document.getElementById('jurusanOrangTua').value;
+
+            // Get submit button and show loading state
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+                <svg class="animate-spin w-5 h-5 mr-3" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Mengirim Data...
+            `;
+
+            try {
+                // Send data to spreadsheet
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        timestamp: new Date().toLocaleString('id-ID'),
+                        ...studentData
+                    })
+                });
+
+                // Show success and redirect to result page
+                submitBtn.innerHTML = `
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    Data Berhasil Dikirim!
+                `;
+                submitBtn.className = 'bg-green-600 text-white font-semibold py-4 px-10 rounded-2xl transition-all duration-300 flex items-center shadow-lg';
+                
+                setTimeout(() => {
+                    showResults();
+                }, 1500);
+
+            } catch (error) {
+                console.error('Error:', error);
+                
+                // Show error message
+                submitBtn.innerHTML = `
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                    Gagal Mengirim Data
+                `;
+                submitBtn.className = 'bg-red-600 text-white font-semibold py-4 px-10 rounded-2xl transition-all duration-300 flex items-center shadow-lg';
+                
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.className = 'bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold py-4 px-10 rounded-2xl transition-all duration-300 flex items-center shadow-lg hover:shadow-xl transform hover:scale-105';
+                    submitBtn.disabled = false;
+                }, 3000);
+            }
+        });
+
+        // Back button functionality
+        backBtn.addEventListener('click', function() {
+            page2.classList.add('hidden');
+            page1.classList.remove('hidden');
+            
+            // Update progress
+            progressBar.style.width = '50%';
+            stepText.textContent = 'Langkah 1 dari 2';
+            progressText.textContent = 'Data Pribadi';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        });
+
+
+
+        // New entry button
+        newEntryBtn.addEventListener('click', function() {
+            // Reset forms
+            personalForm.reset();
+            specialForm.reset();
+            studentData = {};
+            
+            // Show first page
+            resultPage.classList.add('hidden');
+            page1.classList.remove('hidden');
+            
+            // Reset progress
+            progressBar.style.width = '50%';
+            stepText.textContent = 'Langkah 1 dari 2';
+            progressText.textContent = 'Data Pribadi';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        });
+
+        // Show results function
+        function showResults() {
+            page2.classList.add('hidden');
+            resultPage.classList.remove('hidden');
+            
+            // Generate summary
+            const summaryHTML = `
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Ringkasan Data Siswa</h3>
+                <div class="grid md:grid-cols-2 gap-4 text-sm">
+                    <div><strong>Nama:</strong> ${studentData.nama}</div>
+                    <div><strong>Kelas:</strong> ${studentData.kelas}</div>
+                    <div><strong>Jurusan:</strong> ${studentData.jurusan}</div>
+                    <div><strong>Alamat:</strong> ${studentData.alamat}</div>
+                    <div><strong>Orang Tua:</strong> ${studentData.orangTua}</div>
+                    <div><strong>Pekerjaan Orang Tua:</strong> ${studentData.pekerjaanOrangTua}</div>
+                    <div><strong>Hobi:</strong> ${studentData.hobi}</div>
+                    <div><strong>Cita-cita:</strong> ${studentData.citaCita}</div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                    <div class="text-sm space-y-2">
+                        <div><strong>Mata Pelajaran Disukai:</strong> ${studentData.mapelDisukai}</div>
+                        <div><strong>Mata Pelajaran Tidak Disukai:</strong> ${studentData.mapelTidakDisukai}</div>
+                        <div><strong>Nilai Tertinggi:</strong> ${studentData.mapelNilaiTinggi} (${studentData.nilaiTinggi})</div>
+                        <div><strong>Nilai Terendah:</strong> ${studentData.mapelNilaiRendah} (${studentData.nilaiRendah})</div>
+                        <div><strong>Jurusan yang Diinginkan Orang Tua:</strong> ${studentData.jurusanOrangTua}</div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('summaryData').innerHTML = summaryHTML;
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Render table function
+        function renderTable() {
+            tableBody.innerHTML = '';
+            
+            filteredData.forEach((student, index) => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50 transition-colors';
+                
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${index + 1}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-medium text-gray-900">${student.nama || '-'}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${student.kelas || '-'}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${student.jurusan || '-'}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${student.timestamp || '-'}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                        <button onclick="showDetail(${index})" class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-3 py-1 rounded-lg transition-colors">
+                            <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                            Detail
+                        </button>
+                        <button onclick="printSingle(${index})" class="bg-purple-100 hover:bg-purple-200 text-purple-700 px-3 py-1 rounded-lg transition-colors">
+                            <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                            </svg>
+                            Cetak
+                        </button>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Parse CSV data
+        function parseCSV(csvText) {
+            const lines = csvText.trim().split('\n');
+            if (lines.length < 2) return [];
+            
+            // Get headers from first line
+            const headers = lines[0].split(',').map(header => header.trim().replace(/"/g, ''));
+            
+            // Parse data rows
+            const data = [];
+            for (let i = 1; i < lines.length; i++) {
+                const values = parseCSVLine(lines[i]);
+                if (values.length >= headers.length) {
+                    const row = {};
+                    headers.forEach((header, index) => {
+                        // Map CSV headers to our data structure
+                        const value = values[index] ? values[index].trim().replace(/"/g, '') : '';
+                        
+                        switch(header.toLowerCase()) {
+                            case 'timestamp':
+                            case 'tanggal':
+                                row.timestamp = value;
+                                break;
+                            case 'nama':
+                            case 'nama lengkap':
+                                row.nama = value;
+                                break;
+                            case 'kelas':
+                                row.kelas = value;
+                                break;
+                            case 'jurusan':
+                                row.jurusan = value;
+                                break;
+                            case 'alamat':
+                                row.alamat = value;
+                                break;
+                            case 'nama orang tua':
+                            case 'orangtua':
+                                row.orangTua = value;
+                                break;
+                            case 'pekerjaan orang tua':
+                            case 'pekerjaanorangtua':
+                                row.pekerjaanOrangTua = value;
+                                break;
+                            case 'hobi':
+                                row.hobi = value;
+                                break;
+                            case 'cita-cita':
+                            case 'citacita':
+                                row.citaCita = value;
+                                break;
+                            case 'kelebihan':
+                                row.kelebihan = value;
+                                break;
+                            case 'kekurangan':
+                                row.kekurangan = value;
+                                break;
+                            case 'mata pelajaran disukai':
+                            case 'mapeldisukai':
+                                row.mapelDisukai = value;
+                                break;
+                            case 'mata pelajaran tidak disukai':
+                            case 'mapeltidakdisukai':
+                                row.mapelTidakDisukai = value;
+                                break;
+                            case 'mata pelajaran nilai tinggi':
+                            case 'mapelnilaitinggi':
+                                row.mapelNilaiTinggi = value;
+                                break;
+                            case 'nilai tinggi':
+                            case 'nilaitinggi':
+                                row.nilaiTinggi = value;
+                                break;
+                            case 'mata pelajaran nilai rendah':
+                            case 'mapelnilairendah':
+                                row.mapelNilaiRendah = value;
+                                break;
+                            case 'nilai rendah':
+                            case 'nilairendah':
+                                row.nilaiRendah = value;
+                                break;
+                            case 'jurusan diinginkan':
+                            case 'jurusandiinginkan':
+                                row.jurusanDiinginkan = value;
+                                break;
+                            case 'jurusan orang tua':
+                            case 'jurusanorangtua':
+                                row.jurusanOrangTua = value;
+                                break;
+                        }
+                    });
+                    
+                    // Only add if we have at least a name
+                    if (row.nama && row.nama.trim() !== '') {
+                        data.push(row);
+                    }
+                }
+            }
+            
+            return data;
+        }
+
+        // Parse a single CSV line (handles commas within quotes)
+        function parseCSVLine(line) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+            
+            for (let i = 0; i < line.length; i++) {
+                const char = line[i];
+                
+                if (char === '"') {
+                    inQuotes = !inQuotes;
+                } else if (char === ',' && !inQuotes) {
+                    result.push(current);
+                    current = '';
+                } else {
+                    current += char;
+                }
+            }
+            
+            result.push(current);
+            return result;
+        }
+
+        // Apply sorting to filtered data
+        function applySort() {
+            const sortValue = sortSelect.value;
+            
+            if (sortValue === 'default') {
+                return;
+            }
+            
+            filteredData.sort((a, b) => {
+                switch(sortValue) {
+                    case 'nama-asc':
+                        return (a.nama || '').localeCompare(b.nama || '', 'id');
+                    case 'nama-desc':
+                        return (b.nama || '').localeCompare(a.nama || '', 'id');
+                    case 'kelas-asc':
+                        return (a.kelas || '').localeCompare(b.kelas || '', 'id');
+                    case 'jurusan-asc':
+                        return (a.jurusan || '').localeCompare(b.jurusan || '', 'id');
+                    case 'tanggal-desc':
+                        return new Date(b.timestamp || 0) - new Date(a.timestamp || 0);
+                    case 'tanggal-asc':
+                        return new Date(a.timestamp || 0) - new Date(b.timestamp || 0);
+                    default:
+                        return 0;
+                }
+            });
+        }
+
+        // Populate jurusan filter with unique values from data
+        function populateJurusanFilter() {
+            const uniqueJurusan = [...new Set(allStudentData
+                .map(student => student.jurusan)
+                .filter(jurusan => jurusan && jurusan.trim() !== '')
+            )].sort();
+            
+            // Clear existing options except "Semua Jurusan"
+            jurusanFilter.innerHTML = '<option value="">Semua Jurusan</option>';
+            
+            // Add unique jurusan options
+            uniqueJurusan.forEach(jurusan => {
+                const option = document.createElement('option');
+                option.value = jurusan;
+                option.textContent = jurusan;
+                jurusanFilter.appendChild(option);
+            });
+        }
+
+        // Update data count
+        function updateDataCount() {
+            const total = filteredData.length;
+            const totalAll = allStudentData.length;
+            
+            if (total === totalAll) {
+                dataCount.textContent = `Total: ${total} siswa`;
+            } else {
+                dataCount.textContent = `Menampilkan: ${total} dari ${totalAll} siswa`;
+            }
+        }
+
+        // Show detail modal
+        function showDetail(index) {
+            const student = filteredData[index];
+            
+            modalContent.innerHTML = `
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-semibold text-gray-800 border-b pb-2">Data Pribadi</h4>
+                        <div class="space-y-3">
+                            <div><span class="font-medium text-gray-600">Nama:</span> <span class="text-gray-900">${student.nama || '-'}</span></div>
+                            <div><span class="font-medium text-gray-600">Kelas:</span> <span class="text-gray-900">${student.kelas || '-'}</span></div>
+                            <div><span class="font-medium text-gray-600">Jurusan:</span> <span class="text-gray-900">${student.jurusan || '-'}</span></div>
+                            <div><span class="font-medium text-gray-600">Alamat:</span> <span class="text-gray-900">${student.alamat || '-'}</span></div>
+                            <div><span class="font-medium text-gray-600">Orang Tua:</span> <span class="text-gray-900">${student.orangTua || '-'}</span></div>
+                            <div><span class="font-medium text-gray-600">Pekerjaan Orang Tua:</span> <span class="text-gray-900">${student.pekerjaanOrangTua || '-'}</span></div>
+                            <div><span class="font-medium text-gray-600">Hobi:</span> <span class="text-gray-900">${student.hobi || '-'}</span></div>
+                            <div><span class="font-medium text-gray-600">Cita-cita:</span> <span class="text-gray-900">${student.citaCita || '-'}</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-semibold text-gray-800 border-b pb-2">Informasi Khusus</h4>
+                        <div class="space-y-3">
+                            <div><span class="font-medium text-gray-600">Kelebihan:</span> <p class="text-gray-900 mt-1">${student.kelebihan || '-'}</p></div>
+                            <div><span class="font-medium text-gray-600">Kekurangan:</span> <p class="text-gray-900 mt-1">${student.kekurangan || '-'}</p></div>
+                            <div><span class="font-medium text-gray-600">Mata Pelajaran Disukai:</span> <span class="text-gray-900">${student.mapelDisukai || '-'}</span></div>
+                            <div><span class="font-medium text-gray-600">Mata Pelajaran Tidak Disukai:</span> <span class="text-gray-900">${student.mapelTidakDisukai || '-'}</span></div>
+                            <div><span class="font-medium text-gray-600">Nilai Tertinggi:</span> <span class="text-gray-900">${student.mapelNilaiTinggi || '-'} (${student.nilaiTinggi || '-'})</span></div>
+                            <div><span class="font-medium text-gray-600">Nilai Terendah:</span> <span class="text-gray-900">${student.mapelNilaiRendah || '-'} (${student.nilaiRendah || '-'})</span></div>
+                            <div><span class="font-medium text-gray-600">Jurusan yang Diinginkan:</span> <p class="text-gray-900 mt-1">${student.jurusanDiinginkan || '-'}</p></div>
+                            <div><span class="font-medium text-gray-600">Jurusan yang Diinginkan Orang Tua:</span> <span class="text-gray-900">${student.jurusanOrangTua || '-'}</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 pt-4 border-t border-gray-200">
+                    <div class="text-sm text-gray-500">
+                        <span class="font-medium">Tanggal Input:</span> ${student.timestamp || '-'}
+                    </div>
+                </div>
+            `;
+            
+            printSingleBtn.dataset.studentData = JSON.stringify(student);
+            detailModal.classList.remove('hidden');
+        }
+
+        // Print single student
+        function printSingle(index) {
+            const student = filteredData[index];
+            printData([student]);
+        }
+
+        // Print data function
+        function printData(data) {
+            const printWindow = window.open('', '_blank');
+            
+            let printContent = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Data Siswa - Cetak</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 20px; }
+                        .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #333; padding-bottom: 20px; }
+                        .student { margin-bottom: 40px; page-break-inside: avoid; border: 1px solid #ddd; padding: 20px; }
+                        .section { margin-bottom: 20px; }
+                        .section h3 { color: #333; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+                        .field { margin-bottom: 8px; }
+                        .field strong { display: inline-block; width: 200px; }
+                        .long-text { margin-top: 5px; padding-left: 200px; }
+                        @media print { .student { page-break-after: always; } }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h1>DATA SISWA</h1>
+                        <p>Aplikasi Pendataan Informasi Diri Siswa</p>
+                        <p>Dicetak pada: ${new Date().toLocaleString('id-ID')}</p>
+                    </div>
+            `;
+            
+            data.forEach((student, index) => {
+                printContent += `
+                    <div class="student">
+                        <h2>Data Siswa ${index + 1}</h2>
+                        
+                        <div class="section">
+                            <h3>Data Pribadi</h3>
+                            <div class="field"><strong>Nama:</strong> ${student.nama || '-'}</div>
+                            <div class="field"><strong>Kelas:</strong> ${student.kelas || '-'}</div>
+                            <div class="field"><strong>Jurusan:</strong> ${student.jurusan || '-'}</div>
+                            <div class="field"><strong>Alamat:</strong> ${student.alamat || '-'}</div>
+                            <div class="field"><strong>Nama Orang Tua:</strong> ${student.orangTua || '-'}</div>
+                            <div class="field"><strong>Pekerjaan Orang Tua:</strong> ${student.pekerjaanOrangTua || '-'}</div>
+                            <div class="field"><strong>Hobi:</strong> ${student.hobi || '-'}</div>
+                            <div class="field"><strong>Cita-cita:</strong> ${student.citaCita || '-'}</div>
+                        </div>
+                        
+                        <div class="section">
+                            <h3>Informasi Khusus</h3>
+                            <div class="field"><strong>Kelebihan:</strong><div class="long-text">${student.kelebihan || '-'}</div></div>
+                            <div class="field"><strong>Kekurangan:</strong><div class="long-text">${student.kekurangan || '-'}</div></div>
+                            <div class="field"><strong>Mata Pelajaran Disukai:</strong> ${student.mapelDisukai || '-'}</div>
+                            <div class="field"><strong>Mata Pelajaran Tidak Disukai:</strong> ${student.mapelTidakDisukai || '-'}</div>
+                            <div class="field"><strong>Nilai Tertinggi:</strong> ${student.mapelNilaiTinggi || '-'} (${student.nilaiTinggi || '-'})</div>
+                            <div class="field"><strong>Nilai Terendah:</strong> ${student.mapelNilaiRendah || '-'} (${student.nilaiRendah || '-'})</div>
+                            <div class="field"><strong>Jurusan yang Diinginkan:</strong><div class="long-text">${student.jurusanDiinginkan || '-'}</div></div>
+                            <div class="field"><strong>Jurusan yang Diinginkan Orang Tua:</strong> ${student.jurusanOrangTua || '-'}</div>
+                        </div>
+                        
+                        <div class="section">
+                            <div class="field"><strong>Tanggal Input:</strong> ${student.timestamp || '-'}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            printContent += `
+                </body>
+                </html>
+            `;
+            
+            printWindow.document.write(printContent);
+            printWindow.document.close();
+            printWindow.focus();
+            printWindow.print();
+        }
+
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9883a9e11084fd89',t:'MTc1OTQwMjQ4Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
